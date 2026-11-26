@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Определить вид{% endblock %}
+{% block content %}
+<h1>Определить вид ириса</h1>
+<p>Измерьте чашелистик и лепесток одного цветка. Укажите размеры в сантиметрах.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="measurements">
+    {% for key, label in labels.items() %}
+      <div>
+        <label for="{{ key }}">{{ label }}, см</label>
+        <input class="form-control" id="{{ key }}" name="{{ key }}" type="number" step="any" min="0.000001"
+               max="20" required value="{{ request.form.get(key, '') }}">
+      </div>
+    {% endfor %}
+  </div>
+  <button class="btn action">Определить вид</button>
+</form>
+{% endblock %}

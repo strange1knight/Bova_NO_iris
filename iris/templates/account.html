@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set title = "Регистрация" if register else "Вход" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="account">
+  <h1>{{ title }}</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="username">Логин</label>
+    <input class="form-control" id="username" name="username" autocomplete="username"
+           value="{{ request.form.get('username', '') }}" maxlength="40" required {% if register %}minlength="3"{% endif %}>
+    <label for="password">Пароль</label>
+    <input class="form-control" type="password" id="password" name="password" maxlength="128" required
+           autocomplete="{{ 'new-password' if register else 'current-password' }}" {% if register %}minlength="8"{% endif %}>
+    {% if register %}<small>От 8 до 128 знаков.</small>{% endif %}
+    <button class="btn action">{{ "Создать аккаунт" if register else "Войти" }}</button>
+  </form>
+  <a href="{{ url_for('login' if register else 'register') }}">{{ "Вернуться ко входу" if register else "Создать аккаунт" }}</a>
+</section>
+{% endblock %}

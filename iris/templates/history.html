@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}История{% endblock %}
+{% block content %}
+<h1>Мои прогнозы</h1>
+{% if rows %}
+<div class="table-responsive"><table class="table">
+  <thead><tr><th>Дата, UTC</th><th>Чашелистик, см</th><th>Лепесток, см</th><th>Вид</th></tr></thead>
+  <tbody>{% for row in rows %}
+    <tr><td>{{ row.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+        <td>{{ row.flower.sepal_length }} × {{ row.flower.sepal_width }}</td>
+        <td>{{ row.flower.petal_length }} × {{ row.flower.petal_width }}</td><td>{{ row.prediction }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p>Вы ещё не определяли вид ириса. <a href="{{ url_for('index') }}">Сделать первый прогноз</a></p>{% endif %}
+{% endblock %}
