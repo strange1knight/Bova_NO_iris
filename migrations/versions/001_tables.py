@@ -20,7 +20,7 @@ def upgrade() -> None:
     op.create_table(
         "predictions",
         sa.Column("id", sa.Integer, primary_key=True),
-        sa.Column("user_id", sa.ForeignKey("users.id"), nullable=False),
+        sa.Column("user_id", sa.Integer, sa.ForeignKey("users.id"), nullable=False),
         sa.Column("input_data", sa.JSON, nullable=False),
         sa.Column("prediction", sa.String(32), nullable=False),
         sa.Column(
