@@ -1,7 +1,7 @@
 import logging
 import os
-from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
@@ -46,9 +46,13 @@ def create_api(model_path: Path) -> FastAPI:
 
     @api.get("/model-info")
     def info() -> dict[str, object]:
-        return {"name": "KNeighborsClassifier", "version": "1.0", "units": "cm",
-                "features": dict.fromkeys(Measurements.model_fields, "float"),
-                "classes": ["setosa", "versicolor", "virginica"]}
+        return {
+            "name": "KNeighborsClassifier",
+            "version": "1.0",
+            "units": "cm",
+            "features": dict.fromkeys(Measurements.model_fields, "float"),
+            "classes": ["setosa", "versicolor", "virginica"],
+        }
 
     @api.post("/predict")
     def predict(data: Measurements) -> dict[str, str]:

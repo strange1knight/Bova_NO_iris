@@ -17,7 +17,7 @@ class ModelClient:
             response.raise_for_status()
             result = response.json()["prediction"]
             if not isinstance(result, str):
-                raise ValueError("invalid prediction")
+                raise TypeError("invalid prediction")
             return result
         except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
             raise ModelUnavailable("Сервис прогноза недоступен. Попробуйте ещё раз.") from exc

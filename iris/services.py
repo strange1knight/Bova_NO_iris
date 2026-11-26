@@ -16,8 +16,12 @@ class Predictor(Protocol):
 
 
 class Accounts:
-    def __init__(self, repo: Repository, hash_password: Callable[[str], str],
-                 check_password: Callable[[str, str], bool]) -> None:
+    def __init__(
+        self,
+        repo: Repository,
+        hash_password: Callable[[str], str],
+        check_password: Callable[[str, str], bool],
+    ) -> None:
         self.repo = repo
         self.hash_password = hash_password
         self.check_password = check_password

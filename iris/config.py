@@ -10,4 +10,8 @@ def secret(name: str) -> str:
 
 def database_url() -> URL:
     url = make_url(os.environ["DATABASE_URL"])
-    return url if url.password or url.drivername.startswith("sqlite") else url.set(password=secret("POSTGRES_PASSWORD"))
+    return (
+        url
+        if url.password or url.drivername.startswith("sqlite")
+        else url.set(password=secret("POSTGRES_PASSWORD"))
+    )

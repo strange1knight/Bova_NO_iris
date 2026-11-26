@@ -53,6 +53,9 @@ class Database:
 
     def history(self, user_id: int) -> list[Entry]:
         with self.sessions() as db:
-            rows = db.scalars(select(PredictionRow).where(PredictionRow.user_id == user_id)
-                              .order_by(PredictionRow.id.desc()))
+            rows = db.scalars(
+                select(PredictionRow)
+                .where(PredictionRow.user_id == user_id)
+                .order_by(PredictionRow.id.desc())
+            )
             return [Entry(row.created_at, Flower(**row.input_data), row.prediction) for row in rows]

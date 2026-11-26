@@ -1,11 +1,12 @@
 import logging
 import os
 
-from flask import Flask, Response, flash, redirect, render_template, request, session, url_for
+from flask import Flask, flash, redirect, render_template, request, session, url_for
 from flask_wtf.csrf import CSRFProtect
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.wrappers import Response
 
 from iris.config import database_url, secret
 from iris.domain import Flower
@@ -13,8 +14,12 @@ from iris.infra.client import ModelClient, ModelUnavailable
 from iris.infra.database import Database
 from iris.services import Accounts, Predictions
 
-labels = {"sepal_length": "Длина чашелистика", "sepal_width": "Ширина чашелистика",
-          "petal_length": "Длина лепестка", "petal_width": "Ширина лепестка"}
+labels = {
+    "sepal_length": "Длина чашелистика",
+    "sepal_width": "Ширина чашелистика",
+    "petal_length": "Длина лепестка",
+    "petal_width": "Ширина лепестка",
+}
 
 
 def create_app() -> Flask:
@@ -40,7 +45,9 @@ def make_web(accounts: Accounts, predictions: Predictions, secret_key: str) -> F
     def register() -> str | Response:
         if request.method == "POST":
             try:
-                accounts.register(request.form.get("username", ""), request.form.get("password", ""))
+                accounts.register(
+                    request.form.get("username", ""), request.form.get("password", "")
+                )
             except ValueError as exc:
                 flash(str(exc), "error")
             else:
@@ -53,7 +60,9 @@ def make_web(accounts: Accounts, predictions: Predictions, secret_key: str) -> F
     def login() -> str | Response:
         if request.method == "POST":
             try:
-                user = accounts.login(request.form.get("username", ""), request.form.get("password", ""))
+                user = accounts.login(
+                    request.form.get("username", ""), request.form.get("password", "")
+                )
             except ValueError as exc:
                 flash(str(exc), "error")
             else:
